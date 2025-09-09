@@ -1,0 +1,13 @@
+Lambda: Param_0 => (True AndAlso value(ShoeSpecification).SelectedNames.Any(name => Param_0.Name.Contains(name)))
+AndAlso: (True AndAlso value(ShoeSpecification).SelectedNames.Any(name => Param_0.Name.Contains(name)))
+Constant: True
+Call: value(ShoeSpecification).SelectedNames.Any(name => Param_0.Name.Contains(name))
+MemberAccess: value(ShoeSpecification).SelectedNames
+Constant: value(ShoeSpecification)
+Lambda: name => Param_0.Name.Contains(name)
+Call: Param_0.Name.Contains(name)
+MemberAccess: Param_0.Name
+Parameter: Param_0
+Parameter: name
+Parameter: name
+Parameter: Param_0

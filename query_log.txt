@@ -1,0 +1,14 @@
+DECLARE @__SelectedNames_0 nvarchar(4000) = N'["\u041A\u0440\u043E\u0441\u0441\u043E\u0432\u043A\u0438"]';
+
+SELECT [s].[Id], [s].[Article], [s].[Firm], [s].[Gender], [s].[Name], [s].[Picture], [s].[Season], [s].[Title], [t].[ShoesId], [t].[SizeId], [t].[StoreId], [t].[QuantityInStock], [t].[SizeId0], [t].[QuantityInStock0], [t].[ShoesId0], [t].[SizeName]
+FROM [Shoes] AS [s]
+LEFT JOIN (
+    SELECT [s1].[ShoesId], [s1].[SizeId], [s1].[StoreId], [s1].[QuantityInStock], [s2].[SizeId] AS [SizeId0], [s2].[QuantityInStock] AS [QuantityInStock0], [s2].[ShoesId] AS [ShoesId0], [s2].[SizeName]
+    FROM [ShoeSizes] AS [s1]
+    INNER JOIN [Sizes] AS [s2] ON [s1].[SizeId] = [s2].[SizeId]
+) AS [t] ON [s].[Id] = [t].[ShoesId]
+WHERE EXISTS (
+    SELECT 1
+    FROM OPENJSON(@__SelectedNames_0) WITH ([value] nvarchar(max) '$') AS [s0]
+    WHERE [s0].[value] IS NOT NULL AND (CHARINDEX([s0].[value], [s].[Name]) > 0 OR [s0].[value] LIKE N''))
+ORDER BY [s].[Id], [t].[ShoesId], [t].[SizeId], [t].[StoreId]
